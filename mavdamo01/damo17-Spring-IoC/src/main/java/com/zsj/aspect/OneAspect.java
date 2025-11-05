@@ -11,7 +11,7 @@ import java.util.Arrays;
 @Component
 @Order(2)
 public class OneAspect {
-@Before(value = "printAll()")
+@Before(value = "printqqq()")
     public void beforPrint(JoinPoint joinPoint){
     String name = joinPoint.getSignature().getName();
     System.out.println("name = " + name);
@@ -24,22 +24,22 @@ public class OneAspect {
 
     System.out.println("**前置通知**");
     }
-    @AfterReturning(value = "printAll()",returning = "returns")
+    @AfterReturning(value = "printqqq()",returning = "returns")
     public void afterPrint(Object returns){
         System.out.println("返回值为 = " + returns);
         System.out.println("**返回通知**");
 
     }
-    @AfterThrowing(value ="printAll()",throwing = "obj")
+    @AfterThrowing(value ="printqqq()",throwing = "obj")
     public void afterExciption(Throwable obj){
         System.out.println("异常是 = " + obj);
         System.out.println("**异常通知**");
 
-    }@After("printAll()")
+    }@After("printqqq()")
     public void finallyPrint(){
         System.out.println("**结束通知**");
     }
-    @Pointcut("execution(public int *.*(String))")
+    @Pointcut("execution(public int *.*(int,int))")
     public void printAll(){
     }
     @Pointcut("@annotation(com.zsj.annotation.dop)")
