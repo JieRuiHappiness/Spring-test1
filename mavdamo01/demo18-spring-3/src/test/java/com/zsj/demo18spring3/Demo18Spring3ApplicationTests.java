@@ -15,9 +15,10 @@ import java.sql.SQLException;
 class Demo18Spring3ApplicationTests {
     @Autowired
     TigerService tigerService;
+
+    @Test
     public void test1() throws SQLException {
        tigerService.updata(24,"小老虎");
     }
-
 
 }
